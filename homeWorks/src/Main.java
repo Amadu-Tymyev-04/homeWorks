@@ -1,29 +1,23 @@
-import bank.BankCard;
-import bank.GoldCard;
-import bank.SecurityService;
-import merchant.CoBrandedCard;
-import merchant.PosTerminal;
-
 public class Main {
     public static void main(String[] args) {
-        // 1. Внутри класса BankCard
-        BankCard card = new BankCard();
-        card.checkCard();
+        Car sedan = new Car("Toyota Carina", 1993, 240, "Бензин", 4, "Седан", 5, true);
+        Truck cyberTruck = new Truck("Mercedes", 2010, 180, "Дизель", 30.0, 3);
 
-        // 2. Наследник в том же пакете (bank)
-        GoldCard goldCard = new GoldCard();
-        goldCard.upGradeToGold();
+        // Работа с классом наследником Car
+        sedan.info();
+        sedan.startEngine();
+        sedan.toggleClimateControl();
+        sedan.stop();
+        sedan.openTrunk();
 
-        // 3. Обычный класс (не наследник) в том же пакете
-        SecurityService securityService = new SecurityService();
-        securityService.auditCard();
+        // Работа с классом наследником Truck
+        cyberTruck.info();
+        cyberTruck.attachTrailer();
+        cyberTruck.loadCargo(10.0);
+        cyberTruck.loadCargo(25.0); // Перегруз
+        cyberTruck.startEngine();
+        cyberTruck.stop();
+        cyberTruck.unloadCargo();
 
-        // 4. Наследник в другом пакете (merchant)
-        CoBrandedCard partnerCard = new CoBrandedCard();
-        partnerCard.setupPartnerCard();
-
-        // 5. Обычный класс (не наследник) в другом пакете (merchant)
-        PosTerminal terminal = new PosTerminal();
-        terminal.processPayment();
     }
 }
