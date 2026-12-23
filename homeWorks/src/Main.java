@@ -1,23 +1,33 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        Car sedan = new Car("Toyota Carina", 1993, 240, "Бензин", 4, "Седан", 5, true);
-        Truck cyberTruck = new Truck("Mercedes", 2010, 180, "Дизель", 30.0, 3);
+       Scanner scanner = new Scanner(System.in);
+       Calculator calculator = new Calculator();
 
-        // Работа с классом наследником Car
-        sedan.info();
-        sedan.startEngine();
-        sedan.toggleClimateControl();
-        sedan.stop();
-        sedan.openTrunk();
+       while (true) {
+           try {
+               System.out.print("Введите первое число или введите (exit) для выхода: ");
+               if (scanner.hasNext("exit")) {
+                   break;
+               }
+               double a = scanner.nextDouble();
 
-        // Работа с классом наследником Truck
-        cyberTruck.info();
-        cyberTruck.attachTrailer();
-        cyberTruck.loadCargo(10.0);
-        cyberTruck.loadCargo(25.0); // Перегруз
-        cyberTruck.startEngine();
-        cyberTruck.stop();
-        cyberTruck.unloadCargo();
+               System.out.print("Введите операцию (+, -, *, /): ");
+               String operation = scanner.next();
 
+               System.out.print("Введите второе число: ");
+               double b = scanner.nextDouble();
+
+               double result = calculator.Calculate(a, b, operation);
+               System.out.println("Результат операции: " + result);
+           } catch (ArithmeticException | IllegalArgumentException e) {
+               System.out.println("Ошибка вычисления: " + e.getMessage());
+           } catch (InputMismatchException e) {
+               System.out.println("Ошибка ввода. Введите число!");
+               scanner.nextLine();
+           }
+       }
     }
 }
